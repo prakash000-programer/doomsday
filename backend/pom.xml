@@ -7,6 +7,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.3.5</version>
         <version>3.5.16</version>
         <relativePath/>
     </parent>
@@ -14,6 +15,9 @@
     <groupId>com.prepdeploy</groupId>
     <artifactId>prepdeploy-backend</artifactId>
     <version>1.0.0</version>
+    <packaging>jar</packaging>
+    <name>prepdeploy-backend</name>
+    <description>PrepDeploy Backend API</description>
     <name>PrepDeploy Backend - Member 3</name>
     <description>Skill gap analysis and assessment module of the PrepDeploy modular monolith</description>
 
