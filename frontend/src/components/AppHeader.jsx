@@ -1,24 +1,37 @@
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useAssociate } from '../context/AssociateContext.jsx';
+import { useRole } from '../context/RoleContext.jsx';
+import {
+  DEVELOPMENT_ROLES,
+  ROLE_HOME,
+  ROLE_LABELS,
+} from '../services/mockRoleService.js';
 
-export default function AppHeader() {
+export default function AppHeader({ onMenuToggle }) {
   const { associate, associates, selectAssociate } = useAssociate();
+  const { role, selectRole } = useRole();
+  const navigate = useNavigate();
   // Changing the associate in the middle of an attempt would submit it for the wrong person.
   const takingAssessment = useLocation().pathname.endsWith('/take');
 
+  function changeRole(nextRole) {
+    selectRole(nextRole);
+    navigate(ROLE_HOME[nextRole], { replace: true });
+  }
+
   return (
-    <header className="app-header">
-      <div className="app-header__inner">
-        <Link to="/" className="brand">
-          <span className="brand__mark" aria-hidden="true"><i /><i /></span>
-          PrepDeploy
-        </Link>
-        <nav className="nav" aria-label="Main">
-          <NavLink to="/" end>Assessments</NavLink>
-          <NavLink to="/skill-gap">Skill gap</NavLink>
-          <NavLink to="/question-bank">Question bank</NavLink>
-        </nav>
-        {associate && (
+    <header className="topbar">
+      <button
+        type="button"
+        className="topbar__menu"
+        aria-label="Open navigation"
+        aria-controls="dashboard-navigation"
+        onClick={onMenuToggle}
+      >
+        <span aria-hidden="true">Menu</span>
+      </button>
+      <div className="topbar__controls">
+        {role === 'ASSOCIATE' && associate && (
           <label className="associate-picker">
             <span>Associate</span>
             <select
@@ -32,6 +45,14 @@ export default function AppHeader() {
             </select>
           </label>
         )}
+        <label className="role-picker">
+          <span>Development role</span>
+          <select value={role} onChange={(event) => changeRole(event.target.value)}>
+            {DEVELOPMENT_ROLES.map((item) => (
+              <option key={item} value={item}>{ROLE_LABELS[item]}</option>
+            ))}
+          </select>
+        </label>
       </div>
     </header>
   );
