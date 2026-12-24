@@ -1,9 +1,5 @@
 {
   "name": "prepdeploy-frontend",
-  "version": "1.0.0",
-  "type": "module",
-  "scripts": {
-    "dev": "vite --host 0.0.0.0",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -16,12 +12,6 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1"
-  },
-  "devDependencies": {
-    "vite": "^5.4.11",
-    "@vitejs/plugin-react": "^4.3.4"
     "@fontsource-variable/archivo": "^5.3.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",

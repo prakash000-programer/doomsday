@@ -1,4 +1,3 @@
-// Centralized API service configuration.
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '/api/v1').replace(/\/$/, '');
 
 export async function apiRequest(path, options = {}) {
@@ -13,8 +12,12 @@ export async function apiRequest(path, options = {}) {
     body: body !== undefined ? JSON.stringify(body) : undefined,
   });
 
+  if (response.status === 204) {
+    return null;
+  }
+
   const contentType = response.headers.get('content-type') || '';
-  const data = contentType.includes('application/json') ? await response.json() : null;
+  const data = contentType.includes('application/json') ? await response.json().catch(() => null) : null;
 
   if (!response.ok) {
     const fieldErrorText = data?.fieldErrors
@@ -27,9 +30,9 @@ export async function apiRequest(path, options = {}) {
     throw error;
   }
 
-const BASE_URL = '/api/v1';
+  return data;
+}
 
-/** An error with the message and field errors sent by the backend (see ApiError.java). */
 export class ApiError extends Error {
   constructor(message, status, fieldErrors = {}) {
     super(message);
@@ -42,7 +45,7 @@ export class ApiError extends Error {
 export async function request(path, { method = 'GET', body } = {}) {
   let response;
   try {
-    response = await fetch(BASE_URL + path, {
+    response = await fetch(API_BASE_URL + path, {
       method,
       headers: body ? { 'Content-Type': 'application/json' } : undefined,
       body: body ? JSON.stringify(body) : undefined,
@@ -54,9 +57,9 @@ export async function request(path, { method = 'GET', body } = {}) {
   if (response.status === 204) {
     return null;
   }
+
   const data = await response.json().catch(() => null);
   if (!response.ok) {
-    // Without a JSON body the answer came from the proxy, which means the backend is not running.
     const fallback = 'The backend is not answering. Check that it is running, then try again.';
     throw new ApiError(data?.message ?? fallback, response.status, data?.fieldErrors);
   }
