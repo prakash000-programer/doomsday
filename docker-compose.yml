@@ -1,1 +1,44 @@
-services: 
+services:
+  database:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-prepdeploy}
+      POSTGRES_USER: ${POSTGRES_USER:-prepdeploy}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-prepdeploy}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-prepdeploy} -d ${POSTGRES_DB:-prepdeploy}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  backend:
+    build:
+      context: ./backend
+    restart: unless-stopped
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://database:5432/${POSTGRES_DB:-prepdeploy}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-prepdeploy}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-prepdeploy}
+    ports:
+      - "${BACKEND_PORT:-8080}:8080"
+    depends_on:
+      database:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT:-8080}:80"
+    depends_on:
+      - backend
+
+volumes:
+  postgres-data:
