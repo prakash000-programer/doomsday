@@ -18,3 +18,21 @@ dist/
 Thumbs.db
 .idea/
 .vscode/
+# Secrets
+.env
+.env.local
+
+# Backend
+target/
+*.log
+
+# Frontend
+node_modules/
+dist/
+
+# Editors and OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

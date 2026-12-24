@@ -1,0 +1,570 @@
+{
+  "info": {
+    "name": "PrepDeploy Member 3",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "resultId",
+      "value": "1"
+    },
+    {
+      "key": "questionId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Assessments",
+      "item": [
+        {
+          "name": "List assessments",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/assessments"
+          }
+        },
+        {
+          "name": "Get assessment",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/assessments/1"
+          }
+        },
+        {
+          "name": "Create assessment",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 201', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/assessments",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Git Basics {{$timestamp}}\",\n  \"description\": \"Branches and merges.\",\n  \"durationMinutes\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get questions (no correct answers)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/assessments/1/questions"
+          }
+        },
+        {
+          "name": "Submit, all correct",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 201', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('resultId', pm.response.json().assessmentResultId);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/assessments/1/submit",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"associateId\": 101,\n  \"answers\": [\n    {\n      \"questionId\": 1,\n      \"selectedAnswer\": \"B\"\n    },\n    {\n      \"questionId\": 2,\n      \"selectedAnswer\": \"C\"\n    },\n    {\n      \"questionId\": 3,\n      \"selectedAnswer\": \"A\"\n    },\n    {\n      \"questionId\": 4,\n      \"selectedAnswer\": \"D\"\n    },\n    {\n      \"questionId\": 5,\n      \"selectedAnswer\": \"C\"\n    },\n    {\n      \"questionId\": 6,\n      \"selectedAnswer\": \"B\"\n    },\n    {\n      \"questionId\": 7,\n      \"selectedAnswer\": \"D\"\n    },\n    {\n      \"questionId\": 8,\n      \"selectedAnswer\": \"A\"\n    },\n    {\n      \"questionId\": 9,\n      \"selectedAnswer\": \"B\"\n    },\n    {\n      \"questionId\": 10,\n      \"selectedAnswer\": \"C\"\n    },\n    {\n      \"questionId\": 11,\n      \"selectedAnswer\": \"A\"\n    },\n    {\n      \"questionId\": 12,\n      \"selectedAnswer\": \"D\"\n    },\n    {\n      \"questionId\": 13,\n      \"selectedAnswer\": \"C\"\n    },\n    {\n      \"questionId\": 14,\n      \"selectedAnswer\": \"B\"\n    },\n    {\n      \"questionId\": 15,\n      \"selectedAnswer\": \"A\"\n    },\n    {\n      \"questionId\": 16,\n      \"selectedAnswer\": \"D\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Submit, first 8 answered",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 201', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('resultId', pm.response.json().assessmentResultId);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/assessments/1/submit",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"associateId\": 101,\n  \"answers\": [\n    {\n      \"questionId\": 1,\n      \"selectedAnswer\": \"B\"\n    },\n    {\n      \"questionId\": 2,\n      \"selectedAnswer\": \"C\"\n    },\n    {\n      \"questionId\": 3,\n      \"selectedAnswer\": \"A\"\n    },\n    {\n      \"questionId\": 4,\n      \"selectedAnswer\": \"D\"\n    },\n    {\n      \"questionId\": 5,\n      \"selectedAnswer\": \"C\"\n    },\n    {\n      \"questionId\": 6,\n      \"selectedAnswer\": \"B\"\n    },\n    {\n      \"questionId\": 7,\n      \"selectedAnswer\": \"D\"\n    },\n    {\n      \"questionId\": 8,\n      \"selectedAnswer\": \"A\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get result",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/assessments/results/{{resultId}}"
+          }
+        },
+        {
+          "name": "Results of an associate",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/assessments/results?associateId=101"
+          }
+        },
+        {
+          "name": "Weak topics of a result",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/assessments/results/{{resultId}}/weak-topics"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Edge cases",
+      "item": [
+        {
+          "name": "Empty submission",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 201', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/assessments/1/submit",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"associateId\": 101,\n  \"answers\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Invalid question id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/assessments/1/submit",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"associateId\": 101,\n  \"answers\": [\n    {\n      \"questionId\": 9999,\n      \"selectedAnswer\": \"A\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Duplicate answer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/assessments/1/submit",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"associateId\": 101,\n  \"answers\": [\n    {\n      \"questionId\": 1,\n      \"selectedAnswer\": \"A\"\n    },\n    {\n      \"questionId\": 1,\n      \"selectedAnswer\": \"B\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Missing assessment",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/assessments/9999/submit",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"associateId\": 101,\n  \"answers\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Question bank",
+      "item": [
+        {
+          "name": "Create question",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 201', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('questionId', pm.response.json().questionId);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/assessment-questions",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"assessmentId\": 1,\n  \"questionText\": \"Which keyword creates an object?\",\n  \"technology\": \"Java\",\n  \"topic\": \"OOP\",\n  \"optionA\": \"new\",\n  \"optionB\": \"make\",\n  \"optionC\": \"create\",\n  \"optionD\": \"object\",\n  \"correctAnswer\": \"A\",\n  \"difficultyLevel\": \"EASY\",\n  \"marks\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "List, filtered",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/assessment-questions?technology=Java&topic=Collections"
+          }
+        },
+        {
+          "name": "Get question",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/assessment-questions/{{questionId}}"
+          }
+        },
+        {
+          "name": "Update question",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/assessment-questions/{{questionId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"assessmentId\": 1,\n  \"questionText\": \"Which keyword creates an object?\",\n  \"technology\": \"Java\",\n  \"topic\": \"Basics\",\n  \"optionA\": \"new\",\n  \"optionB\": \"make\",\n  \"optionC\": \"create\",\n  \"optionD\": \"object\",\n  \"correctAnswer\": \"A\",\n  \"difficultyLevel\": \"EASY\",\n  \"marks\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Delete question",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/assessment-questions/{{questionId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Skill gap",
+      "item": [
+        {
+          "name": "Picker options",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/skill-gaps/options"
+          }
+        },
+        {
+          "name": "Skill gap",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/skill-gaps/101/201"
+          }
+        },
+        {
+          "name": "Weak topics (Member 4)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/skill-gaps/101/201/weak-topics"
+          }
+        }
+      ]
+    }
+  ]
+}
